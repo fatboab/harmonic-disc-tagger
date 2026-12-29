@@ -204,6 +204,10 @@ _discogsReleaseId: 6670784
 
 Just the numeric release ID — the part of the Discogs URL after `/release/`.
 
+### Releases that aren't on Discogs
+
+`_discogsReleaseId` can be left out if `album` and `discs` are already filled in by hand. `apply` then works as normal, and `generate` and `tag` skip the fetch and Claude steps for that album. Note that `tag` also skips writing the tags for a file that is already complete, so use `apply`. `generate --force` still needs an ID.
+
 ### After generate runs
 
 The stub is replaced with a fully populated file. Example (jazz):

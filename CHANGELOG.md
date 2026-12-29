@@ -7,6 +7,24 @@ Format inspired by [Keep a Changelog](https://keepachangelog.com/).
 
 ---
 
+## [2.20.0] — Allow complete tagging files without a Discogs release ID
+
+Some discs (private pressings, CD-Rs, small-label releases) aren't on
+Discogs, so they have no release ID. Their tags can still be written by hand
+in a complete `.music-tags.yaml`, but `apply` refused to use it and wrongly
+reported "Tags not yet generated". `apply` never needed the ID: only
+`generate` uses it, to fetch the release.
+
+### Changed
+- `readTaggingFile()` (`src/filesystem.ts`) no longer rejects a
+  `.music-tags.yaml` that has no `_discogsReleaseId`, provided `album` and
+  `discs` are already filled in. This lets `apply` tag releases that aren't
+  on Discogs yet. A stub with no ID is still rejected, and
+  `generate --force` still requires one.
+- `_discogsReleaseId` and `DISCOGSURL` are now optional in `src/types.ts`.
+
+---
+
 ## [2.19.2] — Fix: Discogs Index Track sub_tracks were silently dropped
 
 ### Fixed

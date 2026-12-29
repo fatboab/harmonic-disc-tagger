@@ -55,9 +55,13 @@ export function readTaggingFile(albumFolder: string): TaggingFile {
   }
   const content = fs.readFileSync(filePath, 'utf-8');
   const parsed = yaml.parse(content) as TaggingFile;
-  if (!parsed._discogsReleaseId) {
+  // The release ID is only needed to look a release up on Discogs. A file that
+  // already holds complete tags (e.g. for a release that isn't on Discogs yet)
+  // can be applied without one. `?.` because an empty file parses to null.
+  if (!parsed?._discogsReleaseId && !(parsed?.album && parsed?.discs)) {
     throw new Error(
-      `${TAGGING_FILENAME} in ${albumFolder} is missing required field: _discogsReleaseId`
+      `${TAGGING_FILENAME} in ${albumFolder} is missing required field: _discogsReleaseId ` +
+        `(it can only be left out when album and discs are already filled in)`
     );
   }
   return parsed;
