@@ -40,7 +40,7 @@ export interface AlbumTags {
   CATALOGNUMBER?: string;
   SERIES?: string;
   SERIESNUMBER?: string;
-  DISCOGSURL: string;
+  DISCOGSURL?: string; // Absent when the release isn't on Discogs yet
 }
 
 // ─── Per-disc structure ───────────────────────────────────────────────────────
@@ -58,8 +58,9 @@ export interface DiscData {
 // After generate: everything filled in
 
 export interface TaggingFile {
-  // The Discogs release ID — only required field in stub
-  _discogsReleaseId: number;
+  // The Discogs release ID — the only required field in a stub. Optional once
+  // album and discs are filled in (e.g. a release that isn't on Discogs yet).
+  _discogsReleaseId?: number;
 
   // Set by generate
   _generated?: string;
